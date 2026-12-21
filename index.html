@@ -6,18 +6,46 @@
     <title>Plakatpiala — Blog Plakat Akrilik, Plakat Kayu &amp; Piala</title>
     <meta
       name="description"
-      content="Blog resmi plakatpiala.com — panduan, inspirasi desain plakat akrilik, plakat kayu, plakat resin, dan piala custom."
+      content="Blog resmi plakatpiala.com — panduan acara, inspirasi desain plakat akrilik, plakat kayu, plakat resin, dan piala custom."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://plakatpiala.github.io/" />
+    <meta
+      name="google-site-verification"
+      content="82pUhbIQKVZeDJrE3UEKCBxoFwPKNgwgtbig0huGyN0"
+    />
+
+    <!-- Open Graph & Twitter Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Plakatpiala" />
+    <meta property="og:url" content="https://plakatpiala.github.io/" />
     <meta
       property="og:title"
       content="Plakatpiala — Blog Plakat Akrilik, Plakat Kayu &amp; Piala"
     />
     <meta
       property="og:description"
-      content="Blog resmi plakatpiala.com — panduan, inspirasi desain plakat akrilik, plakat kayu, plakat resin, dan piala custom."
+      content="Blog resmi plakatpiala.com — panduan acara, inspirasi desain plakat akrilik, plakat kayu, plakat resin, dan piala custom."
     />
-    <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Plakatpiala — Blog Plakat Akrilik, Plakat Kayu & Piala",
+        "url": "https://plakatpiala.github.io/",
+        "inLanguage": "id-ID",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Plakatpiala",
+          "url": "https://plakatpiala.com/"
+        }
+      }
+    </script>
+
     <link
       rel="stylesheet"
       href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium"
@@ -30,6 +58,15 @@
       :root {
         --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
         --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+        --pp-bg: #000000;
+        --pp-ink: #ffffff;
+        --pp-muted: rgba(255, 255, 255, 0.72);
+        --pp-subtle: rgba(255, 255, 255, 0.52);
+        --pp-line: rgba(255, 255, 255, 0.14);
+        --pp-line-strong: rgba(255, 255, 255, 0.28);
+        --pp-surface-light: #f7f7f5;
+        --pp-container: 1180px;
+        --pp-ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       *,
@@ -38,17 +75,31 @@
         box-sizing: border-box;
       }
 
-      html,
+      html {
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
       body {
         margin: 0;
         padding: 0;
         width: 100%;
         min-height: 100%;
-        background-color: #000;
-        color: #fff;
+        background-color: var(--pp-bg);
+        color: var(--pp-ink);
         font-family: var(--font-body);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+      }
+
+      #ppShopApp {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
       }
 
       a {
@@ -58,6 +109,7 @@
 
       button,
       input,
+      select,
       textarea {
         font-family: var(--font-body);
       }
@@ -80,13 +132,22 @@
         top: 0;
         left: 0;
         right: 0;
-        z-index: 10;
+        z-index: 12;
         width: 100%;
         padding: 16px 20px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 16px;
+        border-bottom: 1px solid transparent;
+        transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+      }
+
+      .navbar.is-scrolled {
+        background-color: rgba(0, 0, 0, 0.84);
+        border-bottom-color: var(--pp-line);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
       }
 
       .logo-link {
@@ -96,14 +157,9 @@
         flex-shrink: 0;
       }
 
-      .logo-link:focus-visible,
-      .nav-link:focus-visible,
-      .nav-cta:focus-visible,
-      .hamburger-btn:focus-visible,
-      .mobile-link:focus-visible,
-      .pill-btn:focus-visible {
+      #ppShopApp :is(a, button, input, select, textarea):focus-visible {
         outline: 2px solid #fff;
-        outline-offset: 4px;
+        outline-offset: 3px;
       }
 
       .logo-text {
@@ -149,7 +205,7 @@
         display: none;
         color: #fff;
         text-decoration: underline;
-        text-underline-offset: 2px;
+        text-underline-offset: 3px;
         white-space: nowrap;
         flex-shrink: 0;
         transition: opacity 0.2s ease;
@@ -195,8 +251,8 @@
       .mobile-overlay {
         position: fixed;
         inset: 0;
-        z-index: 9;
-        background-color: rgba(0, 0, 0, 0.9);
+        z-index: 11;
+        background-color: rgba(0, 0, 0, 0.94);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         display: flex;
@@ -204,7 +260,7 @@
         justify-content: center;
         align-items: flex-start;
         padding: 0 32px;
-        gap: 32px;
+        gap: 28px;
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.3s ease;
@@ -216,7 +272,7 @@
       }
 
       .mobile-link {
-        font-size: 32px;
+        font-size: 30px;
         font-weight: 500;
         color: #fff;
         transition: opacity 0.2s ease;
@@ -231,18 +287,19 @@
       .hero {
         position: relative;
         z-index: 1;
-        height: 100vh;
+        min-height: 100vh;
+        min-height: 100svh;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-        padding: 0 20px 48px;
+        padding: 96px 20px 48px;
         overflow: hidden;
       }
 
       .hero-content {
         position: relative;
         z-index: 10;
-        max-width: 36rem;
+        max-width: 38rem;
       }
 
       .blurred-intro {
@@ -310,8 +367,8 @@
         justify-content: center;
         border-radius: 9999px;
         font-size: 13px;
-        padding: 0.3em 16px;
-        margin: 0 0.2em 0.4em;
+        padding: 0.36em 16px;
+        margin: 0 0.25em 0.45em 0;
         white-space: nowrap;
         cursor: pointer;
         transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -320,12 +377,13 @@
       .pill-btn--solid {
         background-color: #fff;
         color: #000;
-        border: 1px solid rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
       }
 
       .pill-btn--solid:hover {
         background-color: #000;
         color: #fff;
+        border-color: #fff;
       }
 
       .pill-btn--outline {
@@ -342,11 +400,595 @@
 
       .pill-underline {
         text-decoration: underline;
-        text-underline-offset: 1px;
+        text-underline-offset: 2px;
       }
 
       .copy-icon {
         flex-shrink: 0;
+      }
+
+      /* -------------------------------------------------
+         Dynamic Editorial Blog Archive (#artikel)
+         Tersambung ke ./posts.json dari Apps Script
+      ------------------------------------------------- */
+      .pp-section {
+        position: relative;
+        z-index: 2;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.86) 0%, #000000 140px);
+        border-top: 1px solid var(--pp-line);
+        padding-block: clamp(4rem, 8vw, 6.5rem) clamp(4.5rem, 8vw, 6.5rem);
+      }
+
+      .pp-wrap {
+        width: 100%;
+        max-width: var(--pp-container);
+        margin-inline: auto;
+        padding-inline: clamp(20px, 4vw, 40px);
+      }
+
+      .pp-head {
+        padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+        border-bottom: 1px solid var(--pp-line);
+      }
+
+      .pp-eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--pp-subtle);
+        margin-bottom: 12px;
+      }
+
+      .pp-heading {
+        margin: 0 0 12px;
+        font-family: var(--font-heading);
+        font-size: clamp(32px, 4.5vw, 52px);
+        font-weight: 500;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        color: #fff;
+      }
+
+      .pp-lead {
+        margin: 0;
+        font-size: clamp(15px, 1.4vw, 18px);
+        line-height: 1.6;
+        color: var(--pp-muted);
+        max-width: 58ch;
+      }
+
+      /* Toolbar: Search, Custom Select & Count */
+      .pp-controls {
+        padding-block: 24px;
+        border-bottom: 1px solid var(--pp-line);
+      }
+
+      .pp-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 12px 16px;
+        align-items: center;
+      }
+
+      .pp-search {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        max-width: 440px;
+        width: 100%;
+      }
+
+      .pp-search__icon {
+        position: absolute;
+        left: 16px;
+        width: 16px;
+        height: 16px;
+        color: var(--pp-subtle);
+        pointer-events: none;
+      }
+
+      #q {
+        width: 100%;
+        height: 42px;
+        padding: 0 40px 0 42px;
+        font-size: 14px;
+        color: #fff;
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--pp-line-strong);
+        border-radius: 9999px;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      #q::placeholder {
+        color: var(--pp-subtle);
+      }
+
+      #q:hover,
+      #q:focus {
+        border-color: #fff;
+        background-color: rgba(255, 255, 255, 0.07);
+        outline: none;
+      }
+
+      #q::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      .pp-search__clear {
+        position: absolute;
+        right: 10px;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--pp-subtle);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        cursor: pointer;
+      }
+
+      .pp-search__clear:hover {
+        color: #fff;
+        background-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .pp-search__clear[hidden] {
+        display: none;
+      }
+
+      .pp-select-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-width: 210px;
+      }
+
+      #cat {
+        width: 100%;
+        height: 42px;
+        padding: 0 42px 0 18px;
+        font-size: 14px;
+        color: #fff;
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--pp-line-strong);
+        border-radius: 9999px;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      #cat:hover,
+      #cat:focus {
+        border-color: #fff;
+        background-color: rgba(255, 255, 255, 0.07);
+        outline: none;
+      }
+
+      #cat option {
+        background-color: #111113;
+        color: #fff;
+      }
+
+      .pp-select-wrap__chevron {
+        position: absolute;
+        right: 14px;
+        width: 15px;
+        height: 15px;
+        color: var(--pp-muted);
+        pointer-events: none;
+      }
+
+      #ppCount {
+        font-size: 13px;
+        color: var(--pp-muted);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        justify-self: end;
+      }
+
+      /* Category Chips */
+      #ppChips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      #ppChips[hidden] {
+        display: none;
+      }
+
+      .pp-pill {
+        height: 32px;
+        padding: 0 14px;
+        font-size: 13px;
+        color: var(--pp-muted);
+        background-color: transparent;
+        border: 1px solid var(--pp-line-strong);
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+        white-space: nowrap;
+      }
+
+      .pp-pill:hover {
+        color: #fff;
+        border-color: #fff;
+      }
+
+      .pp-pill.is-active {
+        color: #000;
+        background-color: #fff;
+        border-color: #fff;
+      }
+
+      /* Adaptive Article Grid */
+      .pp-articles-body {
+        padding-top: clamp(2rem, 4vw, 3.25rem);
+      }
+
+      .pp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: clamp(24px, 2.5vw, 36px);
+        row-gap: clamp(36px, 4vw, 52px);
+      }
+
+      .pp-grid.pp-grid--solo {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pp-grid.pp-grid--two,
+      .pp-grid.pp-grid--balanced-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(28px, 3vw, 44px);
+      }
+
+      .pp-card {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--pp-line);
+      }
+
+      .pp-card__media-link {
+        display: block;
+        margin-bottom: 18px;
+        overflow: hidden;
+        background-color: var(--pp-surface-light);
+      }
+
+      .pp-card__media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        background-color: var(--pp-surface-light);
+        padding: clamp(14px, 2vw, 22px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .pp-card__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        display: block;
+        transition: transform 0.35s var(--pp-ease);
+      }
+
+      .pp-card:hover .pp-card__media img {
+        transform: scale(1.02);
+      }
+
+      .pp-card__placeholder {
+        width: 100%;
+        height: 100%;
+        border: 1px dashed #cfcfc7;
+        background-color: var(--pp-surface-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #6b6b70;
+        text-align: center;
+        padding: 16px;
+      }
+
+      .pp-card__placeholder svg {
+        width: 24px;
+        height: 24px;
+        opacity: 0.72;
+      }
+
+      .pp-card__placeholder span {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .pp-card__body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .pp-card__cat-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .pp-card__cat {
+        font-size: 11px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.88);
+        margin-bottom: 8px;
+      }
+
+      .pp-card--featured .pp-card__cat {
+        margin-bottom: 0;
+      }
+
+      .pp-card__tag {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--pp-subtle);
+        padding-left: 10px;
+        border-left: 1px solid var(--pp-line-strong);
+      }
+
+      .pp-card__title {
+        margin: 0 0 10px;
+        font-family: var(--font-heading);
+        font-size: clamp(20px, 1.8vw, 24px);
+        font-weight: 500;
+        line-height: 1.24;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+
+      .pp-card__title a {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-underline-offset: 4px;
+        transition: text-decoration-color 0.25s ease, opacity 0.2s ease;
+      }
+
+      .pp-card:hover .pp-card__title a {
+        text-decoration-color: #fff;
+      }
+
+      .pp-card__excerpt {
+        margin: 0 0 20px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--pp-muted);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .pp-card__meta {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--pp-subtle);
+        font-variant-numeric: tabular-nums;
+        flex-wrap: wrap;
+      }
+
+      .pp-card__date-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pp-card__date-group svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .pp-card__dot {
+        opacity: 0.45;
+      }
+
+      .pp-card__read {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #fff;
+        transition: opacity 0.2s ease;
+      }
+
+      .pp-card__read svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.22s var(--pp-ease);
+      }
+
+      .pp-card:hover .pp-card__read svg {
+        transform: translateX(3px);
+      }
+
+      /* Featured Horizontal Card */
+      .pp-card--featured {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 52px);
+        align-items: center;
+        padding-bottom: clamp(32px, 4vw, 44px);
+      }
+
+      .pp-card--featured .pp-card__media-link {
+        margin-bottom: 0;
+      }
+
+      .pp-card--featured .pp-card__media {
+        padding: clamp(20px, 3vw, 36px);
+      }
+
+      .pp-card--featured .pp-card__title {
+        font-size: clamp(26px, 2.9vw, 38px);
+        line-height: 1.14;
+        letter-spacing: -0.025em;
+        margin-bottom: 14px;
+      }
+
+      .pp-card--featured .pp-card__excerpt {
+        font-size: clamp(15px, 1.2vw, 17px);
+        line-height: 1.62;
+        -webkit-line-clamp: 3;
+        max-width: 50ch;
+        margin-bottom: 24px;
+      }
+
+      .pp-card--featured .pp-card__meta {
+        margin-top: 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--pp-line);
+      }
+
+      /* Empty State */
+      #empty {
+        padding-block: clamp(56px, 8vw, 88px);
+        text-align: center;
+        border-bottom: 1px solid var(--pp-line);
+      }
+
+      #empty[hidden] {
+        display: none;
+      }
+
+      .pp-empty__icon {
+        width: 32px;
+        height: 32px;
+        color: var(--pp-subtle);
+        margin-bottom: 14px;
+      }
+
+      .pp-empty__title {
+        margin: 0 0 8px;
+        font-family: var(--font-heading);
+        font-size: 24px;
+        font-weight: 500;
+        color: #fff;
+      }
+
+      .pp-empty__desc {
+        margin: 0 auto 20px;
+        font-size: 15px;
+        color: var(--pp-muted);
+        max-width: 44ch;
+      }
+
+      .pp-btn-reset {
+        height: 38px;
+        padding: 0 20px;
+        font-size: 14px;
+        color: #000;
+        background-color: #fff;
+        border: 1px solid #fff;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .pp-btn-reset:hover {
+        background-color: #000;
+        color: #fff;
+      }
+
+      /* Footer */
+      .pp-footer {
+        position: relative;
+        z-index: 2;
+        background-color: #000;
+        border-top: 1px solid var(--pp-line);
+        padding-block: clamp(32px, 5vw, 48px);
+      }
+
+      .pp-footer__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .pp-footer__name {
+        margin: 0 0 8px;
+        font-family: var(--font-heading);
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: #fff;
+      }
+
+      .pp-footer__desc {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--pp-muted);
+        max-width: 48ch;
+      }
+
+      .pp-footer__right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .pp-footer__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        justify-content: flex-end;
+      }
+
+      .pp-footer__links a {
+        font-size: 14px;
+        color: #fff;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-underline-offset: 3px;
+        transition: text-decoration-color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .pp-footer__links a:hover {
+        opacity: 0.7;
+        text-decoration-color: #fff;
+      }
+
+      .pp-footer__copy {
+        margin: 0;
+        font-size: 13px;
+        color: var(--pp-subtle);
       }
 
       /* Contact Modal */
@@ -371,7 +1013,7 @@
         width: 100%;
         max-width: 28rem;
         border: 1px solid rgba(255, 255, 255, 0.15);
-        background-color: rgba(0, 0, 0, 0.95);
+        background-color: rgba(0, 0, 0, 0.96);
         padding: 24px;
         color: #fff;
       }
@@ -386,6 +1028,7 @@
 
       .modal-title {
         margin: 0;
+        font-family: var(--font-heading);
         font-size: 24px;
         font-weight: 400;
         letter-spacing: -0.02em;
@@ -499,18 +1142,22 @@
         justify-content: center;
         background-color: #fff;
         color: #000;
-        border: 1px solid rgba(0, 0, 0, 0.1);
+        border: 1px solid #fff;
         border-radius: 9999px;
         font-size: 14px;
         padding: 8px 20px;
         cursor: pointer;
-        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        transition: background-color 0.2s ease, color 0.2s ease;
       }
 
       .btn-submit:hover {
         background-color: #000;
         color: #fff;
-        border-color: #fff;
+      }
+
+      .btn-submit:disabled {
+        opacity: 0.6;
+        cursor: wait;
       }
 
       .modal-success {
@@ -524,12 +1171,12 @@
 
       .modal-success p {
         margin: 0 0 20px;
-        font-size: 16px;
+        font-size: 15px;
         line-height: 1.6;
         color: #fff;
       }
 
-      /* Responsive Breakpoints (sm: 640px, md: 768px, lg: 1024px) */
+      /* Responsive Breakpoints */
       @media (min-width: 640px) {
         .navbar {
           padding: 20px 32px;
@@ -555,7 +1202,7 @@
 
         .pill-btn {
           font-size: 15px;
-          padding: 0.3em 20px;
+          padding: 0.36em 20px;
         }
 
         .pill-btn--outline {
@@ -592,252 +1239,478 @@
       @media (min-width: 1024px) {
         .desktop-nav,
         .nav-cta {
-          font-size: 23px;
+          font-size: 22px;
+        }
+      }
+
+      @media (max-width: 1023px) {
+        .pp-grid,
+        .pp-grid.pp-grid--balanced-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .pp-card--featured {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .pp-toolbar {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+
+        .pp-search {
+          grid-column: 1 / -1;
+          max-width: none;
+        }
+
+        .pp-select-wrap {
+          min-width: 0;
+          width: 100%;
+        }
+
+        .pp-footer__inner {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 20px;
+        }
+
+        .pp-footer__right {
+          align-items: flex-start;
+        }
+
+        .pp-footer__links {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 639px) {
+        .pp-grid,
+        .pp-grid.pp-grid--two,
+        .pp-grid.pp-grid--balanced-2 {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 32px;
         }
       }
     </style>
   </head>
   <body>
-    <video
-      id="bg-video"
-      class="bg-video"
-      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4"
-      muted
-      playsinline
-      preload="auto"
-      aria-hidden="true"
-    ></video>
+    <div id="ppShopApp">
+      <video
+        id="bg-video"
+        class="bg-video"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4"
+        muted
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      ></video>
 
-    <header class="navbar">
-      <a href="#top" id="logo-reset" class="logo-link">
-        <span class="logo-text">Plakatpiala&reg;</span>
-        <span aria-hidden="true" class="logo-asterisk">&#10035;&#65038;</span>
-      </a>
+      <header class="navbar" id="navbar">
+        <a href="#top" id="logo-reset" class="logo-link">
+          <span class="logo-text">Plakatpiala&reg;</span>
+          <span aria-hidden="true" class="logo-asterisk">&#10035;&#65038;</span>
+        </a>
 
-      <nav aria-label="Kategori blog Plakatpiala" class="desktop-nav">
-        <a href="#plakat-akrilik" class="nav-link" data-section="Plakat Akrilik">Plakat Akrilik</a>
-        <span aria-hidden="true" class="nav-comma">, </span>
-        <a href="#plakat-kayu" class="nav-link" data-section="Plakat Kayu">Plakat Kayu</a>
-        <span aria-hidden="true" class="nav-comma">, </span>
-        <a href="#plakat-resin" class="nav-link" data-section="Plakat Resin">Plakat Resin</a>
-        <span aria-hidden="true" class="nav-comma">, </span>
-        <a href="#piala" class="nav-link" data-section="Piala">Piala</a>
-      </nav>
+        <nav aria-label="Kategori blog Plakatpiala" class="desktop-nav">
+          <a href="#artikel" class="nav-link" data-section="Plakat Akrilik">Plakat Akrilik</a>
+          <span aria-hidden="true" class="nav-comma">, </span>
+          <a href="#artikel" class="nav-link" data-section="Plakat Kayu">Plakat Kayu</a>
+          <span aria-hidden="true" class="nav-comma">, </span>
+          <a href="#artikel" class="nav-link" data-section="Plakat Resin">Plakat Resin</a>
+          <span aria-hidden="true" class="nav-comma">, </span>
+          <a href="#artikel" class="nav-link" data-section="Piala">Piala</a>
+        </nav>
 
-      <a href="#contact" class="nav-cta" data-open-contact>Hubungi kami</a>
+        <a href="#contact" class="nav-cta" data-open-contact>Hubungi kami</a>
 
-      <button
-        type="button"
-        id="hamburger-btn"
-        class="hamburger-btn"
-        aria-label="Buka menu navigasi"
-        aria-expanded="false"
-        aria-controls="mobile-nav-overlay"
-      >
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-        <span class="hamburger-bar"></span>
-      </button>
-    </header>
+        <button
+          type="button"
+          id="hamburger-btn"
+          class="hamburger-btn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-nav-overlay"
+        >
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </header>
 
-    <div id="mobile-nav-overlay" class="mobile-overlay" aria-hidden="true">
-      <a href="#plakat-akrilik" class="mobile-link" tabindex="-1" data-section="Plakat Akrilik">Plakat Akrilik</a>
-      <a href="#plakat-kayu" class="mobile-link" tabindex="-1" data-section="Plakat Kayu">Plakat Kayu</a>
-      <a href="#plakat-resin" class="mobile-link" tabindex="-1" data-section="Plakat Resin">Plakat Resin</a>
-      <a href="#piala" class="mobile-link" tabindex="-1" data-section="Piala">Piala</a>
-      <a href="#contact" class="mobile-link mobile-link--underline" tabindex="-1" data-open-contact>Hubungi kami</a>
-    </div>
-
-    <main id="top" class="hero">
-      <div class="hero-content">
-        <p class="blurred-intro">
-          Blog Resmi Plakatpiala,
-          <br />
-          Panduan &amp; Inspirasi Souvenir dari plakatpiala.com
-        </p>
-
-        <p aria-live="polite" class="typewriter-text">
-          <span id="typewriter-output"></span><span id="typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span>
-        </p>
-
-        <div id="action-pills" class="pills-wrap">
-          <button
-            type="button"
-            class="pill-btn pill-btn--solid"
-            data-response="Plakat Akrilik — Panduan memilih ketebalan akrilik, cetak UV flatbed presisi, hingga referensi desain modern untuk seminar dan penghargaan."
-          >
-            Artikel Plakat Akrilik
-          </button>
-          <button
-            type="button"
-            class="pill-btn pill-btn--solid"
-            data-response="Plakat Kayu — Mengenal pilihan kayu jati dan mahoni, kombinasi plat kuningan grafir, serta tips perawatan agar tampilan tetap elegan."
-          >
-            Panduan Plakat Kayu
-          </button>
-          <button
-            type="button"
-            class="pill-btn pill-btn--solid"
-            data-response="Cara menyiapkan logo vektor, menentukan proporsi ukuran plakat, dan memilih box beludru eksklusif sebelum memesan di plakatpiala.com."
-          >
-            Tips Custom Desain
-          </button>
-          <button
-            type="button"
-            class="pill-btn pill-btn--solid"
-            data-response="Jelajahi koleksi lengkap plakat akrilik, plakat kayu, plakat resin, dan piala custom siap kirim melalui plakatpiala.com."
-          >
-            Katalog plakatpiala.com
-          </button>
-          <button
-            type="button"
-            id="copy-site-btn"
-            class="pill-btn pill-btn--outline"
-            aria-label="Salin tautan plakatpiala.com ke clipboard"
-          >
-            <span>
-              Kunjungi:
-              <span class="pill-underline">plakatpiala.com</span>
-            </span>
-            <svg
-              id="copy-icon-default"
-              class="copy-icon"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect
-                x="4"
-                y="4"
-                width="6.5"
-                height="6.5"
-                rx="1"
-                stroke="currentColor"
-                stroke-width="1.2"
-              ></rect>
-              <path
-                d="M8 4V2.5C8 1.94772 7.55228 1.5 7 1.5H2.5C1.94772 1.5 1.5 1.94772 1.5 2.5V7C1.5 7.55228 1.94772 8 2.5 8H4"
-                stroke="currentColor"
-                stroke-width="1.2"
-              ></path>
-            </svg>
-            <svg
-              id="copy-icon-check"
-              class="copy-icon"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden="true"
-              style="display: none"
-            >
-              <path
-                d="M2 6.5L4.75 9.25L10 3.25"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </svg>
-          </button>
-        </div>
+      <div id="mobile-nav-overlay" class="mobile-overlay" aria-hidden="true">
+        <a href="#artikel" class="mobile-link" tabindex="-1" data-section="Plakat Akrilik">Plakat Akrilik</a>
+        <a href="#artikel" class="mobile-link" tabindex="-1" data-section="Plakat Kayu">Plakat Kayu</a>
+        <a href="#artikel" class="mobile-link" tabindex="-1" data-section="Plakat Resin">Plakat Resin</a>
+        <a href="#artikel" class="mobile-link" tabindex="-1" data-section="Piala">Piala</a>
+        <a href="#artikel" class="mobile-link" tabindex="-1" data-scroll-articles>Semua Artikel</a>
+        <a href="#contact" class="mobile-link mobile-link--underline" tabindex="-1" data-open-contact>Hubungi kami</a>
       </div>
-    </main>
 
-    <div
-      id="contact-modal"
-      class="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="contact-sheet-title"
-    >
-      <div class="modal-card" id="contact-modal-card">
-        <div class="modal-header">
-          <div>
-            <h2 id="contact-sheet-title" class="modal-title">Hubungi Plakatpiala</h2>
-            <p class="modal-subtitle">
-              Atau salin alamat situs kami
-              <button type="button" id="modal-copy-btn" class="modal-inline-btn">
-                plakatpiala.com
-              </button>
-              <span id="modal-copied-label"></span>
+      <!-- Hero Interaktif -->
+      <main id="top" class="hero">
+        <div class="hero-content">
+          <p class="blurred-intro">
+            Blog Resmi Plakatpiala,
+            <br />
+            Panduan &amp; Inspirasi Souvenir dari plakatpiala.com
+          </p>
+
+          <p aria-live="polite" class="typewriter-text">
+            <span id="typewriter-output"></span><span id="typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span>
+          </p>
+
+          <div id="action-pills" class="pills-wrap">
+            <button
+              type="button"
+              class="pill-btn pill-btn--solid"
+              data-filter-category="Plakat Akrilik"
+              data-response="Plakat Akrilik — Panduan memilih ketebalan akrilik, cetak UV flatbed presisi, hingga referensi desain modern untuk seminar dan penghargaan."
+            >
+              Artikel Plakat Akrilik
+            </button>
+            <button
+              type="button"
+              class="pill-btn pill-btn--solid"
+              data-filter-category="Plakat Kayu"
+              data-response="Plakat Kayu — Mengenal pilihan kayu jati dan mahoni, kombinasi plat kuningan grafir, serta tips perawatan agar tampilan tetap elegan."
+            >
+              Panduan Plakat Kayu
+            </button>
+            <button
+              type="button"
+              class="pill-btn pill-btn--solid"
+              data-scroll-articles
+              data-response="Menampilkan seluruh artikel terbaru yang diterbitkan otomatis di plakatpiala.github.io."
+            >
+              <span id="hero-articles-label">Semua Artikel</span>
+            </button>
+            <button
+              type="button"
+              class="pill-btn pill-btn--solid"
+              data-response="Cara menyiapkan logo vektor, menentukan proporsi ukuran plakat, dan memilih box beludru eksklusif sebelum memesan di plakatpiala.com."
+            >
+              Tips Custom Desain
+            </button>
+            <a
+              href="https://plakatpiala.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill-btn pill-btn--solid"
+            >
+              Katalog plakatpiala.com
+            </a>
+            <button
+              type="button"
+              id="copy-site-btn"
+              class="pill-btn pill-btn--outline"
+              aria-label="Salin tautan plakatpiala.com ke clipboard"
+            >
+              <span>
+                Kunjungi:
+                <span class="pill-underline">plakatpiala.com</span>
+              </span>
+              <svg
+                id="copy-icon-default"
+                class="copy-icon"
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect
+                  x="4"
+                  y="4"
+                  width="6.5"
+                  height="6.5"
+                  rx="1"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                ></rect>
+                <path
+                  d="M8 4V2.5C8 1.94772 7.55228 1.5 7 1.5H2.5C1.94772 1.5 1.5 1.94772 1.5 2.5V7C1.5 7.55228 1.94772 8 2.5 8H4"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                ></path>
+              </svg>
+              <svg
+                id="copy-icon-check"
+                class="copy-icon"
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                aria-hidden="true"
+                style="display: none"
+              >
+                <path
+                  d="M2 6.5L4.75 9.25L10 3.25"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Arsip Artikel Otomatis (tersambung ke ./posts.json dari Apps Script) -->
+      <section id="artikel" class="pp-section" aria-labelledby="pp-section-title">
+        <div class="pp-wrap">
+          <div class="pp-head">
+            <span class="pp-eyebrow">Arsip Editorial</span>
+            <h1 class="pp-heading" id="pp-section-title">Panduan Acara &amp; Penghargaan</h1>
+            <p class="pp-lead">
+              Artikel terbaru mengenai persiapan acara, protokol penghargaan, serta panduan memilih plakat dan piala yang diperbarui otomatis melalui posts.json.
             </p>
           </div>
-          <button
-            type="button"
-            id="modal-close-btn"
-            class="modal-close"
-            aria-label="Tutup dialog kontak"
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path
-                d="M3.5 3.5L14.5 14.5M14.5 3.5L3.5 14.5"
+
+          <div class="pp-controls">
+            <div class="pp-toolbar">
+              <div class="pp-search">
+                <svg
+                  class="pp-search__icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7.5"></circle>
+                  <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                </svg>
+                <input
+                  id="q"
+                  type="search"
+                  placeholder="Cari judul, topik, atau kategori..."
+                  autocomplete="off"
+                  aria-label="Cari artikel"
+                />
+                <button
+                  type="button"
+                  class="pp-search__clear"
+                  id="ppClearSearch"
+                  aria-label="Hapus kata kunci"
+                  hidden
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="pp-select-wrap">
+                <select id="cat" aria-label="Filter kategori">
+                  <option value="ALL">Semua Kategori</option>
+                </select>
+                <svg
+                  class="pp-select-wrap__chevron"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+
+              <span id="ppCount" aria-live="polite">Memuat artikel...</span>
+            </div>
+
+            <div id="ppChips" role="tablist" aria-label="Pilih kategori" hidden></div>
+          </div>
+
+          <div class="pp-articles-body">
+            <div id="grid" class="pp-grid" role="list" aria-live="polite"></div>
+
+            <div id="empty" hidden>
+              <svg
+                class="pp-empty__icon"
+                viewBox="0 0 24 24"
+                fill="none"
                 stroke="currentColor"
                 stroke-width="1.5"
                 stroke-linecap="round"
-              ></path>
-            </svg>
-          </button>
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                <line x1="8.5" y1="11" x2="13.5" y2="11"></line>
+              </svg>
+              <h2 class="pp-empty__title">Artikel tidak ditemukan</h2>
+              <p class="pp-empty__desc">
+                Belum ada panduan yang cocok dengan kata kunci atau kategori tersebut. Coba kata kunci lain atau tampilkan semua artikel.
+              </p>
+              <button type="button" class="pp-btn-reset" id="ppResetBtn">
+                Tampilkan Semua
+              </button>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div id="modal-success" class="modal-success">
-          <p>
-            Pesan diterima. Tim Plakatpiala akan segera menindaklanjuti kebutuhan desain plakat atau pertanyaan Anda.
-          </p>
-          <button type="button" id="modal-back-btn" class="btn-submit">
-            Kembali ke Plakatpiala
-          </button>
+      <!-- Footer Minimalis -->
+      <footer class="pp-footer">
+        <div class="pp-wrap pp-footer__inner">
+          <div>
+            <p class="pp-footer__name">Plakatpiala&reg;</p>
+            <p class="pp-footer__desc">
+              Blog panduan acara dan referensi plakat akrilik, plakat kayu, plakat resin, kristal, logam, dan piala custom bersama plakatpiala.com.
+            </p>
+          </div>
+          <div class="pp-footer__right">
+            <div class="pp-footer__links">
+              <a href="#top">Atas</a>
+              <a href="#artikel">Arsip Artikel</a>
+              <a href="https://plakatpiala.com/" target="_blank" rel="noopener noreferrer">plakatpiala.com</a>
+              <a href="#contact" data-open-contact>Hubungi kami</a>
+            </div>
+            <p class="pp-footer__copy">&copy; 2026 Plakatpiala</p>
+          </div>
         </div>
+      </footer>
 
-        <form id="contact-form" novalidate>
-          <div class="form-group">
-            <label for="contact-name" class="form-label">Nama</label>
-            <input
-              id="contact-name"
-              type="text"
-              class="form-input"
-              placeholder="Budi Santoso"
-            />
+      <!-- Contact Modal -->
+      <div
+        id="contact-modal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-sheet-title"
+      >
+        <div class="modal-card" id="contact-modal-card">
+          <div class="modal-header">
+            <div>
+              <h2 id="contact-sheet-title" class="modal-title">Hubungi Plakatpiala</h2>
+              <p class="modal-subtitle">
+                Atau salin alamat situs kami
+                <button type="button" id="modal-copy-btn" class="modal-inline-btn">
+                  plakatpiala.com
+                </button>
+                <span id="modal-copied-label"></span>
+              </p>
+            </div>
+            <button
+              type="button"
+              id="modal-close-btn"
+              class="modal-close"
+              aria-label="Tutup dialog kontak"
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path
+                  d="M3.5 3.5L14.5 14.5M14.5 3.5L3.5 14.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                ></path>
+              </svg>
+            </button>
           </div>
 
-          <div class="form-group">
-            <label for="contact-email" class="form-label">Email</label>
-            <input
-              id="contact-email"
-              type="email"
-              class="form-input"
-              placeholder="budi@instansi.co.id"
-            />
+          <div id="modal-success" class="modal-success">
+            <p id="modal-success-text">
+              Pesan diterima. Tim Plakatpiala akan segera menindaklanjuti kebutuhan desain plakat atau pertanyaan Anda.
+            </p>
+            <button type="button" id="modal-back-btn" class="btn-submit">
+              Kembali ke Plakatpiala
+            </button>
           </div>
 
-          <div class="form-group">
-            <label for="contact-brief" class="form-label">Kebutuhan atau pertanyaan</label>
-            <textarea
-              id="contact-brief"
-              rows="3"
-              class="form-textarea"
-              placeholder="Ceritakan jenis plakat akrilik, plakat kayu, atau piala yang Anda cari..."
-            ></textarea>
-          </div>
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Nama</label>
+              <input
+                id="contact-name"
+                type="text"
+                class="form-input"
+                placeholder="Budi Santoso"
+              />
+            </div>
 
-          <p id="form-error" class="form-error" role="alert"></p>
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Email</label>
+              <input
+                id="contact-email"
+                type="email"
+                class="form-input"
+                placeholder="budi@instansi.co.id"
+              />
+            </div>
 
-          <div class="modal-actions">
-            <button type="button" id="modal-cancel-btn" class="btn-cancel">Batal</button>
-            <button type="submit" class="btn-submit">Kirim pesan</button>
-          </div>
-        </form>
+            <div class="form-group">
+              <label for="contact-brief" class="form-label">Kebutuhan atau pertanyaan</label>
+              <textarea
+                id="contact-brief"
+                rows="3"
+                class="form-textarea"
+                placeholder="Ceritakan jenis plakat akrilik, plakat kayu, atau piala yang Anda cari..."
+              ></textarea>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert"></p>
+
+            <div class="modal-actions">
+              <button type="button" id="modal-cancel-btn" class="btn-cancel">Batal</button>
+              <button type="submit" id="modal-submit-btn" class="btn-submit">Kirim pesan</button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
 
     <script>
       (function () {
+        'use strict';
+
+        /* ===================================================
+           KONFIGURASI INTEGRASI APPS SCRIPT & GITHUB PAGES
+        =================================================== */
+        var POSTS_JSON_URL = './posts.json';
+        // Opsional: tempel URL Web App Google Apps Script (.../exec)
+        // yang memiliki fungsi doPost(e) agar form kontak tersimpan ke Sheets/Email.
+        var APPS_SCRIPT_WEBHOOK_URL = '';
+
         var INITIAL_MESSAGE =
           'Selamat datang di blog Plakatpiala. Temukan inspirasi plakat akrilik, plakat kayu, resin, dan piala custom. Topik apa yang ingin Anda baca?';
         var SITE_URL = 'https://plakatpiala.com';
         var SENSITIVITY = 0.8;
+        var MAX_CHIPS_COUNT = 8;
+
+        // Dipakai hanya bila file dibuka lokal tanpa server sehingga fetch('./posts.json') gagal.
+        // Di GitHub Pages, halaman selalu merender data asli dari ./posts.json.
+        var FALLBACK_POSTS = [
+          {
+            slug: 'checklist-souvenir-pembicara-seminar-kampus',
+            title: 'Checklist Souvenir Pembicara Seminar Kampus Tepat Waktu',
+            category: 'Plakat Akrilik',
+            excerpt:
+              'Panduan menyusun jadwal pemesanan, verifikasi naskah grafir, pengelompokan kategori penerima, dan simulasi penyerahan agar souvenir pembicara siap tepat waktu.',
+            date: '2026-12-21',
+            dateLabel: '21 Des 2026',
+            url: 'https://plakatpiala.github.io/artikel/checklist-souvenir-pembicara-seminar-kampus.html',
+            image:
+              'https://1souvenir.com/wp-content/uploads/2026/11/PA935_Plakat_Akrilik_Bintang_Best_Sale_of_The_Year_2026.jpg',
+          },
+        ];
 
         var SECTION_RESPONSES = {
           'Plakat Akrilik':
@@ -847,17 +1720,30 @@
           'Plakat Resin':
             'Kategori Plakat Resin — Inspirasi plakat fiber resin cor 3D custom dengan detail tinggi untuk acara korporat, wisuda, dan event nasional.',
           Piala:
-            'Kategori Piala — Panduan memilih piala kejuaraan, trophy logam, serta desain dudukan eksklusif untuk berbagai kompetisi.',
+            'Kategori Piala — Panduan memilih piala penghargaan, piala olahraga, dan trofi bergilir eksklusif untuk berbagai kompetisi.',
         };
 
-        /* 1. Mouse-scrub & touch-scrub background video */
+        /* 1. Navbar scroll state */
+        var navbar = document.getElementById('navbar');
+        function syncNavbarScroll() {
+          navbar.classList.toggle('is-scrolled', window.scrollY > 40);
+        }
+        window.addEventListener('scroll', syncNavbarScroll, { passive: true });
+        syncNavbarScroll();
+
+        /* 2. Mouse-scrub & touch-scrub background video */
         var video = document.getElementById('bg-video');
         var prevX = null;
         var touchX = null;
         var targetTime = 0;
         var isSeeking = false;
 
+        function isHeroActive() {
+          return window.scrollY < (window.innerHeight || 800) * 1.15;
+        }
+
         function applyDelta(deltaX) {
+          if (!isHeroActive()) return;
           if (!video || !isFinite(video.duration) || video.duration <= 0) return;
           var viewportWidth = window.innerWidth || 1;
           var timeOffset = (deltaX / viewportWidth) * SENSITIVITY * video.duration;
@@ -936,7 +1822,7 @@
           { passive: true }
         );
 
-        /* 2. Typewriter effect */
+        /* 3. Typewriter effect */
         var outputEl = document.getElementById('typewriter-output');
         var cursorEl = document.getElementById('typewriter-cursor');
         var typeTimeoutId = null;
@@ -968,15 +1854,349 @@
           }, startDelay);
         }
 
-        startTypewriter(INITIAL_MESSAGE, 38, 600);
+        startTypewriter(INITIAL_MESSAGE, 36, 500);
 
-        /* 3. Action pills fade-in 400ms after load */
+        /* 4. Action pills fade-in */
         var pillsWrap = document.getElementById('action-pills');
         window.setTimeout(function () {
           pillsWrap.classList.add('is-visible');
         }, 400);
 
-        /* 4. Mobile menu toggle */
+        /* 5. Dynamic Blog Engine (posts.json + filter + search) */
+        var qInput = document.getElementById('q');
+        var clearBtn = document.getElementById('ppClearSearch');
+        var catSelect = document.getElementById('cat');
+        var chipsEl = document.getElementById('ppChips');
+        var countEl = document.getElementById('ppCount');
+        var heroArticlesLabel = document.getElementById('hero-articles-label');
+        var gridEl = document.getElementById('grid');
+        var emptyEl = document.getElementById('empty');
+        var resetBtn = document.getElementById('ppResetBtn');
+        var articlesSection = document.getElementById('artikel');
+
+        var allPosts = [];
+        var allCategories = [];
+        var currentCat = 'ALL';
+
+        function escapeHtml(value) {
+          return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function safeUrl(raw) {
+          var str = String(raw == null ? '' : raw).trim();
+          if (!str) return '#';
+          if (
+            str.charAt(0) === '#' ||
+            str.indexOf('./') === 0 ||
+            str.indexOf('../') === 0 ||
+            str.charAt(0) === '/'
+          ) {
+            return str;
+          }
+          try {
+            var parsed = new URL(str, window.location.href);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+              return parsed.href;
+            }
+          } catch (err) {
+            return '#';
+          }
+          return '#';
+        }
+
+        function sortNewestFirst(posts) {
+          return posts.slice().sort(function (a, b) {
+            return String(b.date || '').localeCompare(String(a.date || ''));
+          });
+        }
+
+        function getCategories(posts) {
+          var seen = {};
+          var list = [];
+          posts.forEach(function (post) {
+            var c = String(post.category || '').trim();
+            if (c && !seen[c]) {
+              seen[c] = true;
+              list.push(c);
+            }
+          });
+          return list.sort(function (a, b) {
+            return a.localeCompare(b, 'id');
+          });
+        }
+
+        function placeholderMarkup(category) {
+          var label = escapeHtml(category || 'Foto Produk');
+          return (
+            '<div class="pp-card__placeholder" aria-hidden="true">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
+            '<rect x="3" y="4" width="18" height="16" rx="1"></rect>' +
+            '<circle cx="8.5" cy="9.5" r="1.5"></circle>' +
+            '<path d="M21 16l-5-5L5 20"></path>' +
+            '</svg>' +
+            '<span>' + label + '</span>' +
+            '</div>'
+          );
+        }
+
+        function renderCategoryControls(categories) {
+          var optionsHtml = '<option value="ALL">Semua Kategori</option>' +
+            categories.map(function (c) {
+              return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+            }).join('');
+          catSelect.innerHTML = optionsHtml;
+          catSelect.value = currentCat;
+
+          if (categories.length > 0 && categories.length <= MAX_CHIPS_COUNT) {
+            var items = [{ value: 'ALL', label: 'Semua' }].concat(
+              categories.map(function (c) {
+                return { value: c, label: c };
+              })
+            );
+            chipsEl.innerHTML = items.map(function (item) {
+              var active = item.value === currentCat;
+              return (
+                '<button type="button" class="pp-pill' + (active ? ' is-active' : '') + '"' +
+                ' role="tab" aria-selected="' + (active ? 'true' : 'false') + '"' +
+                ' data-cat="' + escapeHtml(item.value) + '">' +
+                escapeHtml(item.label) +
+                '</button>'
+              );
+            }).join('');
+            chipsEl.hidden = false;
+          } else {
+            chipsEl.innerHTML = '';
+            chipsEl.hidden = true;
+          }
+        }
+
+        function syncActiveChip() {
+          chipsEl.querySelectorAll('.pp-pill').forEach(function (btn) {
+            var active = btn.getAttribute('data-cat') === currentCat;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        }
+
+        function cardMarkup(post, isFeatured) {
+          var url = escapeHtml(safeUrl(post.url));
+          var title = escapeHtml(post.title || 'Tanpa Judul');
+          var category = escapeHtml(post.category || 'Umum');
+          var excerpt = escapeHtml(post.excerpt || '');
+          var dateLabel = escapeHtml(post.dateLabel || post.date || '');
+          var dateIso = escapeHtml(post.date || '');
+          var readTime = post.readTime ? escapeHtml(post.readTime) : '';
+          var rawImg = String(post.image || '').trim();
+          var imgUrl = rawImg ? escapeHtml(safeUrl(rawImg)) : '';
+
+          var mediaInner = imgUrl && imgUrl !== '#'
+            ? '<img src="' + imgUrl + '" alt="' + title + '" loading="' + (isFeatured ? 'eager' : 'lazy') + '"' +
+              (isFeatured ? ' fetchpriority="high"' : '') +
+              ' decoding="async" data-fallback-cat="' + category + '">'
+            : placeholderMarkup(post.category);
+
+          var catBlock = isFeatured
+            ? '<div class="pp-card__cat-row">' +
+              '<span class="pp-card__cat">' + category + '</span>' +
+              '<span class="pp-card__tag">Terbaru</span>' +
+              '</div>'
+            : '<span class="pp-card__cat">' + category + '</span>';
+
+          var metaDate = dateLabel
+            ? '<span class="pp-card__date-group">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<rect x="3" y="4" width="18" height="17" rx="1"></rect>' +
+              '<line x1="16" y1="2" x2="16" y2="6"></line>' +
+              '<line x1="8" y1="2" x2="8" y2="6"></line>' +
+              '<line x1="3" y1="10" x2="21" y2="10"></line>' +
+              '</svg>' +
+              '<time datetime="' + dateIso + '">' + dateLabel + '</time>' +
+              (readTime ? '<span class="pp-card__dot" aria-hidden="true">&middot;</span><span>' + readTime + '</span>' : '') +
+              '</span>'
+            : '<span></span>';
+
+          return (
+            '<article class="pp-card' + (isFeatured ? ' pp-card--featured' : '') + '" role="listitem">' +
+            '<a class="pp-card__media-link" href="' + url + '" tabindex="-1" aria-hidden="true">' +
+            '<div class="pp-card__media">' + mediaInner + '</div>' +
+            '</a>' +
+            '<div class="pp-card__body">' +
+            catBlock +
+            '<h2 class="pp-card__title"><a href="' + url + '">' + title + '</a></h2>' +
+            (excerpt ? '<p class="pp-card__excerpt">' + excerpt + '</p>' : '') +
+            '<div class="pp-card__meta">' +
+            metaDate +
+            '<a class="pp-card__read" href="' + url + '" aria-label="Baca: ' + title + '">' +
+            '<span>Baca</span>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<line x1="5" y1="12" x2="19" y2="12"></line>' +
+            '<polyline points="12 5 19 12 12 19"></polyline>' +
+            '</svg>' +
+            '</a>' +
+            '</div>' +
+            '</div>' +
+            '</article>'
+          );
+        }
+
+        function bindImageFallbacks() {
+          gridEl.querySelectorAll('img[data-fallback-cat]').forEach(function (img) {
+            img.addEventListener(
+              'error',
+              function () {
+                var container = img.closest('.pp-card__media');
+                if (!container) return;
+                container.innerHTML = placeholderMarkup(img.getAttribute('data-fallback-cat'));
+              },
+              { once: true }
+            );
+          });
+        }
+
+        function renderPosts() {
+          var keyword = qInput.value.trim().toLowerCase();
+          clearBtn.hidden = keyword.length === 0;
+
+          var filtered = allPosts.filter(function (post) {
+            var matchCat = currentCat === 'ALL' || String(post.category || '') === currentCat;
+            if (!matchCat) return false;
+            if (!keyword) return true;
+            var haystack = [post.title, post.excerpt, post.category]
+              .map(function (v) { return String(v || '').toLowerCase(); })
+              .join(' ');
+            return haystack.indexOf(keyword) !== -1;
+          });
+
+          countEl.textContent = filtered.length + ' artikel';
+
+          if (filtered.length === 0) {
+            gridEl.innerHTML = '';
+            gridEl.hidden = true;
+            emptyEl.hidden = false;
+            return;
+          }
+
+          emptyEl.hidden = true;
+          gridEl.hidden = false;
+
+          var hasFeatured = filtered.length === 1 || filtered.length >= 4;
+          var remaining = hasFeatured ? filtered.length - 1 : filtered.length;
+
+          gridEl.classList.toggle('pp-grid--solo', filtered.length === 1);
+          gridEl.classList.toggle('pp-grid--two', filtered.length === 2);
+          gridEl.classList.toggle('pp-grid--balanced-2', hasFeatured && remaining === 4);
+
+          gridEl.innerHTML = filtered.map(function (post, idx) {
+            return cardMarkup(post, hasFeatured && idx === 0);
+          }).join('');
+
+          bindImageFallbacks();
+        }
+
+        function setCategory(nextCat) {
+          currentCat = nextCat || 'ALL';
+          catSelect.value = currentCat;
+          syncActiveChip();
+          renderPosts();
+        }
+
+        function resetFilters() {
+          qInput.value = '';
+          setCategory('ALL');
+        }
+
+        function scrollToArticles() {
+          if (articlesSection) {
+            articlesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        function applyNavFilter(targetName) {
+          var targetLower = String(targetName || '').trim().toLowerCase();
+          if (!targetLower) {
+            resetFilters();
+            scrollToArticles();
+            return;
+          }
+
+          var exactMatch = allCategories.find(function (c) {
+            return c.toLowerCase() === targetLower;
+          });
+          if (exactMatch) {
+            qInput.value = '';
+            setCategory(exactMatch);
+            scrollToArticles();
+            return;
+          }
+
+          var partialMatches = allCategories.filter(function (c) {
+            return c.toLowerCase().indexOf(targetLower) !== -1;
+          });
+          if (partialMatches.length === 1) {
+            qInput.value = '';
+            setCategory(partialMatches[0]);
+          } else {
+            currentCat = 'ALL';
+            catSelect.value = 'ALL';
+            syncActiveChip();
+            qInput.value = targetName;
+            renderPosts();
+          }
+          scrollToArticles();
+        }
+
+        qInput.addEventListener('input', renderPosts);
+        clearBtn.addEventListener('click', function () {
+          qInput.value = '';
+          renderPosts();
+          qInput.focus();
+        });
+        catSelect.addEventListener('change', function () {
+          setCategory(catSelect.value);
+        });
+        chipsEl.addEventListener('click', function (ev) {
+          var btn = ev.target.closest('.pp-pill');
+          if (!btn) return;
+          setCategory(btn.getAttribute('data-cat'));
+        });
+        resetBtn.addEventListener('click', function () {
+          resetFilters();
+          qInput.focus();
+        });
+
+        function loadPosts() {
+          return fetch(POSTS_JSON_URL, { cache: 'no-store' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(function (data) {
+              var list = Array.isArray(data)
+                ? data
+                : (data && Array.isArray(data.posts) ? data.posts : []);
+              return sortNewestFirst(list);
+            })
+            .catch(function () {
+              // Fallback hanya saat preview lokal tanpa server HTTP / posts.json
+              return sortNewestFirst(FALLBACK_POSTS);
+            });
+        }
+
+        loadPosts().then(function (posts) {
+          allPosts = posts;
+          allCategories = getCategories(allPosts);
+          heroArticlesLabel.textContent =
+            allPosts.length > 0 ? 'Semua Artikel (' + allPosts.length + ')' : 'Semua Artikel';
+          renderCategoryControls(allCategories);
+          renderPosts();
+        });
+
+        /* 6. Mobile menu toggle */
         var hamburgerBtn = document.getElementById('hamburger-btn');
         var mobileOverlay = document.getElementById('mobile-nav-overlay');
         var mobileLinks = mobileOverlay.querySelectorAll('a');
@@ -1001,11 +2221,13 @@
           setMenuOpen(!menuOpen);
         });
 
-        /* 5. Navigation & action pill handlers */
+        /* 7. Navigation & action pill handlers */
         document.getElementById('logo-reset').addEventListener('click', function (event) {
           event.preventDefault();
-          startTypewriter(INITIAL_MESSAGE, 38, 0);
+          resetFilters();
+          startTypewriter(INITIAL_MESSAGE, 36, 0);
           setMenuOpen(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         document.querySelectorAll('[data-section]').forEach(function (el) {
@@ -1013,22 +2235,41 @@
             event.preventDefault();
             var section = el.getAttribute('data-section');
             if (section && SECTION_RESPONSES[section]) {
-              startTypewriter(SECTION_RESPONSES[section], 38, 0);
+              startTypewriter(SECTION_RESPONSES[section], 32, 0);
             }
+            applyNavFilter(section);
             setMenuOpen(false);
           });
         });
 
-        document.querySelectorAll('[data-response]').forEach(function (btn) {
+        document.querySelectorAll('[data-filter-category]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var response = btn.getAttribute('data-response');
-            if (response) {
-              startTypewriter(response, 38, 0);
-            }
+            var targetCat = btn.getAttribute('data-filter-category');
+            if (response) startTypewriter(response, 32, 0);
+            applyNavFilter(targetCat);
           });
         });
 
-        /* 6. Copy plakatpiala.com button */
+        document.querySelectorAll('[data-scroll-articles]').forEach(function (el) {
+          el.addEventListener('click', function (event) {
+            event.preventDefault();
+            var response = el.getAttribute('data-response');
+            if (response) startTypewriter(response, 32, 0);
+            resetFilters();
+            scrollToArticles();
+            setMenuOpen(false);
+          });
+        });
+
+        document.querySelectorAll('[data-response]:not([data-filter-category]):not([data-scroll-articles])').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var response = btn.getAttribute('data-response');
+            if (response) startTypewriter(response, 32, 0);
+          });
+        });
+
+        /* 8. Copy plakatpiala.com button */
         var copySiteBtn = document.getElementById('copy-site-btn');
         var copyIconDefault = document.getElementById('copy-icon-default');
         var copyIconCheck = document.getElementById('copy-icon-check');
@@ -1076,11 +2317,13 @@
         copySiteBtn.addEventListener('click', copySiteUrl);
         modalCopyBtn.addEventListener('click', copySiteUrl);
 
-        /* 7. Contact modal */
+        /* 9. Contact modal (terhubung opsional ke doPost Apps Script) */
         var contactModal = document.getElementById('contact-modal');
         var contactModalCard = document.getElementById('contact-modal-card');
         var contactForm = document.getElementById('contact-form');
         var modalSuccess = document.getElementById('modal-success');
+        var modalSuccessText = document.getElementById('modal-success-text');
+        var modalSubmitBtn = document.getElementById('modal-submit-btn');
         var formError = document.getElementById('form-error');
         var inputName = document.getElementById('contact-name');
         var inputEmail = document.getElementById('contact-email');
@@ -1095,6 +2338,8 @@
           contactModal.classList.remove('is-open');
           contactForm.style.display = 'block';
           modalSuccess.classList.remove('is-visible');
+          modalSubmitBtn.disabled = false;
+          modalSubmitBtn.textContent = 'Kirim pesan';
           formError.textContent = '';
           inputName.value = '';
           inputEmail.value = '';
@@ -1138,8 +2383,44 @@
           }
 
           formError.textContent = '';
-          contactForm.style.display = 'none';
-          modalSuccess.classList.add('is-visible');
+
+          if (!APPS_SCRIPT_WEBHOOK_URL) {
+            modalSuccessText.textContent =
+              'Form berhasil divalidasi. Untuk menerima pesan otomatis ke Google Sheets/email, isi konstanta APPS_SCRIPT_WEBHOOK_URL di index.html dengan URL Web App Apps Script Anda.';
+            contactForm.style.display = 'none';
+            modalSuccess.classList.add('is-visible');
+            return;
+          }
+
+          modalSubmitBtn.disabled = true;
+          modalSubmitBtn.textContent = 'Mengirim...';
+
+          fetch(APPS_SCRIPT_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              name: nameVal,
+              email: emailVal,
+              brief: briefVal,
+              source: 'plakatpiala.github.io',
+              timestamp: new Date().toISOString(),
+            }),
+          })
+            .then(function () {
+              modalSuccessText.textContent =
+                'Pesan diterima. Tim Plakatpiala akan segera menindaklanjuti kebutuhan desain plakat atau pertanyaan Anda.';
+              contactForm.style.display = 'none';
+              modalSuccess.classList.add('is-visible');
+            })
+            .catch(function () {
+              formError.textContent =
+                'Gagal mengirim pesan. Coba lagi atau kunjungi plakatpiala.com.';
+            })
+            .finally(function () {
+              modalSubmitBtn.disabled = false;
+              modalSubmitBtn.textContent = 'Kirim pesan';
+            });
         });
 
         window.addEventListener('keydown', function (event) {
