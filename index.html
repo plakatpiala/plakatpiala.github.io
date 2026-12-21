@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Panduan Acara &amp; Penghargaan</title>
+  <meta name="description" content="Inspirasi desain penghargaan, tata acara, dan referensi suvenir untuk panitia event, komunitas, serta instansi.">
+  <link rel="canonical" href="https://plakatpiala.github.io/">
+  <style>
+    :root { --accent: #FFA000; --text: #18181b; --muted: #52525b; --border: #e4e4e7; --bg: #ffffff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero { position: relative; padding: 48px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .hero::before { content: ""; position: absolute; top: 10px; left: -24px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(255,160,0,0.16), transparent 70%); pointer-events: none; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; position: relative; }
+    .hero p { margin: 0; color: var(--muted); max-width: 640px; font-size: 16px; position: relative; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; align-items: center; }
+    .controls input, .controls select { height: 42px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; background: #fff; color: var(--text); outline: none; }
+    .controls input { flex: 1 1 260px; }
+    .controls input:focus, .controls select:focus { border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; background: #fff; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .thumb { aspect-ratio: 16 / 10; background: #f4f4f5; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .cat { font-size: 12px; font-weight: 600; color: #b45309; margin-bottom: 6px; }
+    .title { font-size: 17px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; }
+    .excerpt { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+    .meta { margin-top: auto; font-size: 12px; color: #71717a; }
+    .empty { text-align: center; padding: 48px 16px; color: var(--muted); display: none; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: #71717a; text-align: center; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>Panduan Acara &amp; Penghargaan</h1>
+      <p>Inspirasi desain penghargaan, tata acara, dan referensi suvenir untuk panitia event, komunitas, serta instansi.</p>
+    </header>
+    <div class="controls">
+      <input type="text" id="q" placeholder="Cari artikel...">
+      <select id="cat"><option value="all">Semua Kategori</option></select>
+    </div>
+    <section class="grid" id="grid"></section>
+    <p class="empty" id="empty">Belum ada artikel yang cocok.</p>
+    <footer>&copy; 2026 Panduan Acara &amp; Penghargaan</footer>
+  </main>
+  <script>
+    (async () => {
+      const grid = document.getElementById('grid');
+      const empty = document.getElementById('empty');
+      const qEl = document.getElementById('q');
+      const catEl = document.getElementById('cat');
+      let posts = [];
+      try {
+        const res = await fetch('./posts.json', { cache: 'no-cache' });
+        if (res.ok) posts = await res.json();
+      } catch (e) {}
+
+      const cats = [...new Set(posts.map(p => p.category).filter(Boolean))].sort();
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        catEl.appendChild(opt);
+      });
+
+      function render() {
+        const q = qEl.value.trim().toLowerCase();
+        const cat = catEl.value;
+        const filtered = posts.filter(p => {
+          const okCat = cat === 'all' || p.category === cat;
+          const okQ = !q || (p.title + ' ' + p.excerpt + ' ' + p.category).toLowerCase().includes(q);
+          return okCat && okQ;
+        });
+        grid.innerHTML = '';
+        empty.style.display = filtered.length ? 'none' : 'block';
+        filtered.forEach(p => {
+          const a = document.createElement('a');
+          a.className = 'card';
+          a.href = p.url;
+          if (p.image) {
+            const thumb = document.createElement('div');
+            thumb.className = 'thumb';
+            const img = document.createElement('img');
+            img.src = p.image;
+            img.alt = p.title;
+            img.loading = 'lazy';
+            thumb.appendChild(img);
+            a.appendChild(thumb);
+          }
+          const body = document.createElement('div');
+          body.className = 'body';
+          const c = document.createElement('div'); c.className = 'cat'; c.textContent = p.category || '';
+          const t = document.createElement('h2'); t.className = 'title'; t.textContent = p.title || '';
+          const ex = document.createElement('p'); ex.className = 'excerpt'; ex.textContent = p.excerpt || '';
+          const m = document.createElement('div'); m.className = 'meta'; m.textContent = p.dateLabel || p.date || '';
+          body.append(c, t, ex, m);
+          a.appendChild(body);
+          grid.appendChild(a);
+        });
+      }
+      qEl.addEventListener('input', render);
+      catEl.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
