@@ -1,113 +1,1410 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <title>Panduan Acara &amp; Penghargaan</title>
-  <meta name="description" content="Inspirasi desain penghargaan, tata acara, dan referensi suvenir untuk panitia event, komunitas, serta instansi.">
-  <link rel="canonical" href="https://plakatpiala.github.io/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="82pUhbIQKVZeDJrE3UEKCBxoFwPKNgwgtbig0huGyN0" />
+  <title>Panduan Acara &amp; Penghargaan — Jurnal &amp; Referensi</title>
+  <meta name="description" content="Catatan praktis seputar pemilihan plakat, piala, tata acara penyerahan, dan persiapan souvenir untuk kebutuhan institusi maupun perusahaan." />
+
+  <!-- Google Fonts: Source Serif 4 (opsz) & IBM Plex Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+
   <style>
-    :root { --accent: #FFA000; --text: #18181b; --muted: #52525b; --border: #e4e4e7; --bg: #ffffff; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 36px 20px 64px; }
-    .hero { position: relative; padding: 48px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
-    .hero::before { content: ""; position: absolute; top: 10px; left: -24px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(255,160,0,0.16), transparent 70%); pointer-events: none; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; position: relative; }
-    .hero p { margin: 0; color: var(--muted); max-width: 640px; font-size: 16px; position: relative; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; align-items: center; }
-    .controls input, .controls select { height: 42px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; background: #fff; color: var(--text); outline: none; }
-    .controls input { flex: 1 1 260px; }
-    .controls input:focus, .controls select:focus { border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; background: #fff; transition: transform 0.18s ease, border-color 0.18s ease; }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .thumb { aspect-ratio: 16 / 10; background: #f4f4f5; overflow: hidden; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .cat { font-size: 12px; font-weight: 600; color: #b45309; margin-bottom: 6px; }
-    .title { font-size: 17px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; }
-    .excerpt { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
-    .meta { margin-top: auto; font-size: 12px; color: #71717a; }
-    .empty { text-align: center; padding: 48px 16px; color: var(--muted); display: none; }
-    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: #71717a; text-align: center; }
-    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    /* ==========================================================================
+       DESIGN TOKENS & SYSTEM VARIABLES
+       Prefix konsisten: --pp-* dan .pp-*
+       ========================================================================== */
+    :root {
+      --pp-bg: #FFFFFF;
+      --pp-surface: #F7F7F5;
+      --pp-ink: #141413;
+      --pp-muted: #52525B;
+      --pp-subtle: #71717A;
+      --pp-line: #E5E5E0;
+      --pp-accent: #FFA000;
+      --pp-accent-text: #B45309; /* Kontras tinggi di atas putih */
+      --pp-accent-ring: rgba(255, 160, 0, 0.2);
+
+      --pp-font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --pp-font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --pp-max-w: 1180px;
+      --pp-pad-x: clamp(20px, 4vw, 32px);
+      --pp-radius: 2px;
+      --pp-transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--pp-bg);
+      color: var(--pp-ink);
+      font-family: var(--pp-font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .pp-container {
+      width: 100%;
+      max-width: var(--pp-max-w);
+      margin-inline: auto;
+      padding-inline: var(--pp-pad-x);
+    }
+
+    /* ==========================================================================
+       SIMULATION BAR (Preview-only dark #141413 hairline bar)
+       ========================================================================== */
+    .pp-sim-bar {
+      background-color: var(--pp-ink);
+      color: #E5E5E0;
+      border-bottom: 1px solid #2A2A28;
+      font-family: var(--pp-font-body);
+      font-size: 0.78rem;
+    }
+
+    .pp-sim-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      min-height: 38px;
+      padding-block: 6px;
+    }
+
+    .pp-sim-label {
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pp-sim-rule {
+      width: 12px;
+      height: 2px;
+      background-color: var(--pp-accent);
+      flex-shrink: 0;
+    }
+
+    .pp-sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pp-sim-btn {
+      appearance: none;
+      border: 1px solid #3F3F3C;
+      background-color: transparent;
+      color: #D4D4D0;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: var(--pp-radius);
+      cursor: pointer;
+      transition: border-color var(--pp-transition), color var(--pp-transition), background-color var(--pp-transition);
+    }
+
+    .pp-sim-btn:hover {
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    .pp-sim-btn[aria-pressed="true"] {
+      background-color: var(--pp-accent);
+      border-color: var(--pp-accent);
+      color: var(--pp-ink);
+      font-weight: 600;
+    }
+
+    .pp-sim-btn:focus-visible {
+      outline: none;
+      border-color: var(--pp-accent);
+      box-shadow: 0 0 0 2px var(--pp-accent-ring);
+    }
+
+    /* ==========================================================================
+       TOP BAR (.pp-topbar, sticky solid #FFFFFF with 1px hairline bottom)
+       ========================================================================== */
+    .pp-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--pp-bg);
+      border-bottom: 1px solid var(--pp-line);
+    }
+
+    .pp-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 62px;
+      padding-block: 10px;
+    }
+
+    .pp-brand {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      min-width: 0;
+    }
+
+    .pp-brand-main {
+      font-family: var(--pp-font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+      color: var(--pp-ink);
+      white-space: nowrap;
+    }
+
+    .pp-brand-sep {
+      width: 1px;
+      height: 12px;
+      background-color: var(--pp-line);
+      align-self: center;
+      display: none;
+    }
+
+    .pp-brand-sub {
+      font-family: var(--pp-font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pp-subtle);
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .pp-brand-sep,
+      .pp-brand-sub {
+        display: inline-block;
+      }
+    }
+
+    .pp-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.2vw, 24px);
+      flex-shrink: 0;
+    }
+
+    .pp-nav-link {
+      font-family: var(--pp-font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--pp-muted);
+      padding-block: 4px;
+      border-bottom: 1px solid transparent;
+      transition: color var(--pp-transition), border-color var(--pp-transition);
+      white-space: nowrap;
+    }
+
+    .pp-nav-link:hover,
+    .pp-nav-link[aria-current="page"] {
+      color: var(--pp-ink);
+      border-bottom-color: var(--pp-accent);
+    }
+
+    .pp-nav-link--ext {
+      display: none;
+    }
+
+    @media (min-width: 560px) {
+      .pp-nav-link--ext {
+        display: inline-block;
+      }
+    }
+
+    /* ==========================================================================
+       EDITORIAL MASTHEAD (Source Serif 4, no glow/blur)
+       ========================================================================== */
+    .pp-masthead {
+      padding-top: clamp(40px, 6vw, 72px);
+      padding-bottom: clamp(28px, 4vw, 44px);
+      border-bottom: 1px solid var(--pp-line);
+    }
+
+    .pp-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pp-eyebrow-rule {
+      width: 28px;
+      height: 2px;
+      background-color: var(--pp-accent);
+      flex-shrink: 0;
+    }
+
+    .pp-eyebrow-text {
+      font-family: var(--pp-font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--pp-accent-text);
+    }
+
+    .pp-title {
+      margin: 0 0 14px;
+      font-family: var(--pp-font-display);
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--pp-ink);
+      max-width: 20ch;
+    }
+
+    .pp-lead {
+      margin: 0;
+      max-width: 60ch;
+      font-family: var(--pp-font-body);
+      font-size: clamp(0.95rem, 1.35vw, 1.04rem);
+      line-height: 1.62;
+      color: var(--pp-muted);
+    }
+
+    /* ==========================================================================
+       TOOLBAR PENCARIAN & FILTER (.pp-toolbar)
+       ========================================================================== */
+    .pp-toolbar {
+      padding-top: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--pp-line);
+    }
+
+    .pp-toolbar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .pp-toolbar-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+      }
+    }
+
+    .pp-search-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .pp-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--pp-subtle);
+      pointer-events: none;
+    }
+
+    .pp-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 40px 0 40px;
+      background-color: var(--pp-bg);
+      border: 1px solid var(--pp-line);
+      border-radius: var(--pp-radius);
+      color: var(--pp-ink);
+      font-family: var(--pp-font-body);
+      font-size: 0.9rem;
+      transition: border-color var(--pp-transition), box-shadow var(--pp-transition);
+    }
+
+    .pp-input::placeholder {
+      color: var(--pp-subtle);
+    }
+
+    .pp-input:hover {
+      border-color: #CFCFC8;
+    }
+
+    .pp-input:focus {
+      outline: none;
+      border-color: var(--pp-accent);
+      box-shadow: 0 0 0 2px var(--pp-accent-ring);
+    }
+
+    .pp-clear-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      color: var(--pp-subtle);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: var(--pp-radius);
+      transition: color var(--pp-transition);
+    }
+
+    .pp-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .pp-clear-btn:hover {
+      color: var(--pp-ink);
+    }
+
+    .pp-select-wrap {
+      position: relative;
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .pp-select-wrap {
+        width: 224px;
+      }
+    }
+
+    .pp-select {
+      width: 100%;
+      height: 44px;
+      padding: 0 40px 0 14px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--pp-bg);
+      border: 1px solid var(--pp-line);
+      border-radius: var(--pp-radius);
+      color: var(--pp-ink);
+      font-family: var(--pp-font-body);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color var(--pp-transition), box-shadow var(--pp-transition);
+    }
+
+    .pp-select:hover {
+      border-color: #CFCFC8;
+    }
+
+    .pp-select:focus {
+      outline: none;
+      border-color: var(--pp-accent);
+      box-shadow: 0 0 0 2px var(--pp-accent-ring);
+    }
+
+    .pp-select-chevron {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--pp-muted);
+      pointer-events: none;
+    }
+
+    .pp-count {
+      font-family: var(--pp-font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--pp-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+
+    /* Category Chip / Tab Strip (#ppChips / .pp-pill) */
+    .pp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 20px;
+      margin-top: 14px;
+      padding-top: 2px;
+    }
+
+    .pp-chips[hidden] {
+      display: none;
+    }
+
+    .pp-pill {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 6px 0;
+      font-family: var(--pp-font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--pp-muted);
+      cursor: pointer;
+      transition: color var(--pp-transition), border-color var(--pp-transition);
+    }
+
+    .pp-pill:hover {
+      color: var(--pp-ink);
+    }
+
+    .pp-pill.is-active,
+    .pp-pill[aria-pressed="true"] {
+      color: var(--pp-ink);
+      font-weight: 600;
+      border-bottom-color: var(--pp-accent);
+    }
+
+    .pp-pill:focus-visible {
+      outline: none;
+      color: var(--pp-ink);
+      border-bottom-color: var(--pp-accent);
+    }
+
+    /* ==========================================================================
+       ADAPTIVE ARTICLE GRID (#grid.pp-grid)
+       ========================================================================== */
+    .pp-main {
+      padding-top: clamp(28px, 4vw, 44px);
+      padding-bottom: clamp(56px, 8vw, 96px);
+      min-height: 46vh;
+    }
+
+    .pp-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(32px, 4vw, 48px) clamp(20px, 2.5vw, 32px);
+    }
+
+    /* Layout: 2 artikel (seimbang 2 kolom, tanpa kolom ketiga kosong) */
+    @media (min-width: 640px) {
+      .pp-grid[data-layout="duo"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Layout: 3 artikel */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .pp-grid[data-layout="trio"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pp-grid[data-layout="trio"] > .pp-card:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (min-width: 1024px) {
+      .pp-grid[data-layout="trio"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Layout: >= 4 artikel (Editorial: pertama featured full-width, sisanya 2/3 kolom) */
+    @media (min-width: 640px) {
+      .pp-grid[data-layout="editorial"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pp-grid[data-layout="editorial"] > .pp-card--featured {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (min-width: 1024px) {
+      .pp-grid[data-layout="editorial"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* ==========================================================================
+       CARD & MEDIA (Anti-crop 4:3, flat print-inspired hierarchy)
+       ========================================================================== */
+    .pp-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--pp-line);
+    }
+
+    .pp-card-link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      color: inherit;
+    }
+
+    .pp-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--pp-surface);
+      border: 1px solid var(--pp-line);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .pp-media {
+        padding: 16px;
+      }
+    }
+
+    .pp-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    }
+
+    .pp-media img.is-loaded {
+      opacity: 1;
+    }
+
+    .pp-card-link:hover .pp-media img {
+      transform: scale(1.02);
+    }
+
+    /* Placeholder surface (simulasi atau onerror fallback) */
+    .pp-media-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      color: var(--pp-subtle);
+      padding: 16px;
+    }
+
+    .pp-media-fallback svg {
+      width: 28px;
+      height: 28px;
+      stroke-width: 1.6;
+      opacity: 0.65;
+    }
+
+    .pp-media-fallback-title {
+      font-family: var(--pp-font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pp-muted);
+    }
+
+    .pp-media-fallback-note {
+      font-family: var(--pp-font-body);
+      font-size: 0.72rem;
+      color: var(--pp-subtle);
+      max-width: 28ch;
+      line-height: 1.45;
+    }
+
+    .pp-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .pp-card-cat {
+      font-family: var(--pp-font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pp-accent-text);
+      margin-bottom: 10px;
+    }
+
+    .pp-card-title {
+      margin: 0 0 10px;
+      font-family: var(--pp-font-display);
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-size: clamp(1.18rem, 1.7vw, 1.38rem);
+      line-height: 1.26;
+      letter-spacing: -0.012em;
+      color: var(--pp-ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color var(--pp-transition);
+    }
+
+    .pp-card-link:hover .pp-card-title {
+      color: var(--pp-accent-text);
+      text-decoration: underline;
+      text-decoration-color: var(--pp-accent);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .pp-card-excerpt {
+      margin: 0 0 20px;
+      font-family: var(--pp-font-body);
+      font-size: 0.91rem;
+      line-height: 1.62;
+      color: var(--pp-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pp-card-meta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--pp-line);
+      font-family: var(--pp-font-body);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--pp-subtle);
+    }
+
+    .pp-card-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pp-card-date svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .pp-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--pp-font-body);
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--pp-ink);
+      white-space: nowrap;
+      transition: color var(--pp-transition);
+    }
+
+    .pp-read-more svg {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--pp-transition);
+    }
+
+    .pp-card-link:hover .pp-read-more {
+      color: var(--pp-accent-text);
+    }
+
+    .pp-card-link:hover .pp-read-more svg {
+      transform: translateX(3px);
+    }
+
+    /* Featured Horizontal Card (1 artikel atau item terbaru pada >= 4) */
+    @media (min-width: 820px) {
+      .pp-card--featured {
+        padding-bottom: 36px;
+      }
+
+      .pp-card--featured .pp-card-link {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 48px);
+        align-items: center;
+      }
+
+      .pp-card--featured .pp-media {
+        padding: 24px;
+        margin-bottom: 0;
+      }
+
+      .pp-card--featured .pp-card-body {
+        height: 100%;
+        justify-content: center;
+        padding-block: 8px;
+      }
+
+      .pp-card--featured .pp-card-title {
+        font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+        line-height: 1.18;
+        letter-spacing: -0.015em;
+        margin-bottom: 14px;
+      }
+
+      .pp-card--featured .pp-card-excerpt {
+        font-size: 0.96rem;
+        line-height: 1.66;
+        margin-bottom: 28px;
+        -webkit-line-clamp: 4;
+      }
+
+      .pp-card--featured .pp-card-meta {
+        margin-top: 0;
+        padding-top: 16px;
+      }
+    }
+
+    /* ==========================================================================
+       EMPTY STATE (#empty)
+       ========================================================================== */
+    .pp-empty {
+      padding: clamp(48px, 8vw, 80px) 20px;
+      text-align: center;
+      border: 1px solid var(--pp-line);
+      background-color: var(--pp-bg);
+    }
+
+    .pp-empty[hidden] {
+      display: none;
+    }
+
+    .pp-empty-icon {
+      width: 30px;
+      height: 30px;
+      color: var(--pp-subtle);
+      margin: 0 auto 14px;
+    }
+
+    .pp-empty-title {
+      margin: 0 0 8px;
+      font-family: var(--pp-font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--pp-ink);
+    }
+
+    .pp-empty-desc {
+      margin: 0 auto 22px;
+      max-width: 44ch;
+      font-family: var(--pp-font-body);
+      font-size: 0.9rem;
+      color: var(--pp-muted);
+    }
+
+    .pp-btn-reset {
+      appearance: none;
+      background-color: var(--pp-bg);
+      border: 1px solid var(--pp-line);
+      color: var(--pp-ink);
+      font-family: var(--pp-font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: var(--pp-radius);
+      cursor: pointer;
+      transition: border-color var(--pp-transition), background-color var(--pp-transition);
+    }
+
+    .pp-btn-reset:hover {
+      border-color: var(--pp-ink);
+      background-color: var(--pp-surface);
+    }
+
+    .pp-btn-reset:focus-visible {
+      outline: none;
+      border-color: var(--pp-accent);
+      box-shadow: 0 0 0 2px var(--pp-accent-ring);
+    }
+
+    /* ==========================================================================
+       FOOTER (.pp-footer)
+       ========================================================================== */
+    .pp-footer {
+      border-top: 1px solid var(--pp-line);
+      padding-block: clamp(32px, 5vw, 48px);
+      background-color: var(--pp-bg);
+    }
+
+    .pp-footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .pp-footer-inner {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .pp-footer-brand {
+      max-width: 44ch;
+    }
+
+    .pp-footer-title {
+      font-family: var(--pp-font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--pp-ink);
+      margin: 0 0 6px;
+    }
+
+    .pp-footer-note {
+      margin: 0;
+      font-family: var(--pp-font-body);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--pp-muted);
+    }
+
+    .pp-footer-note a {
+      color: var(--pp-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--pp-line);
+      text-underline-offset: 3px;
+    }
+
+    .pp-footer-note a:hover {
+      text-decoration-color: var(--pp-accent);
+    }
+
+    .pp-footer-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .pp-footer-right {
+        align-items: flex-end;
+        text-align: right;
+      }
+    }
+
+    .pp-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--pp-font-body);
+      font-size: 0.84rem;
+      color: var(--pp-muted);
+    }
+
+    .pp-footer-links a:hover {
+      color: var(--pp-ink);
+    }
+
+    .pp-copyright {
+      margin: 0;
+      font-family: var(--pp-font-body);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--pp-subtle);
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <h1>Panduan Acara &amp; Penghargaan</h1>
-      <p>Inspirasi desain penghargaan, tata acara, dan referensi suvenir untuk panitia event, komunitas, serta instansi.</p>
-    </header>
-    <div class="controls">
-      <input type="text" id="q" placeholder="Cari artikel...">
-      <select id="cat"><option value="all">Semua Kategori</option></select>
+
+  <!-- BAR SIMULASI PRATINJAU (Hanya untuk pengujian layout adaptif) -->
+  <div class="pp-sim-bar" role="region" aria-label="Simulasi pratinjau data">
+    <div class="pp-container pp-sim-inner">
+      <div class="pp-sim-label">
+        <span class="pp-sim-rule" aria-hidden="true"></span>
+        <span>Simulasi Pratinjau</span>
+      </div>
+      <div class="pp-sim-actions">
+        <button type="button" class="pp-sim-btn" data-sim-count="1" aria-pressed="true">1 Artikel (Aktual)</button>
+        <button type="button" class="pp-sim-btn" data-sim-count="2" aria-pressed="false">2 Artikel</button>
+        <button type="button" class="pp-sim-btn" data-sim-count="5" aria-pressed="false">5 Artikel (Grid)</button>
+      </div>
     </div>
-    <section class="grid" id="grid"></section>
-    <p class="empty" id="empty">Belum ada artikel yang cocok.</p>
-    <footer>&copy; 2026 Panduan Acara &amp; Penghargaan</footer>
-  </main>
+  </div>
+
+  <!-- TOP BAR (.pp-topbar) -->
+  <header class="pp-topbar">
+    <div class="pp-container pp-topbar-inner">
+      <a class="pp-brand" href="#top" aria-label="Beranda Panduan Acara & Penghargaan">
+        <!-- Slot logo opsional: aktifkan hanya bila file/URL logo resmi tersedia di repo
+        <img src="./assets/logo-1souvenir.svg" alt="1SOUVENIR" width="112" height="24" />
+        -->
+        <span class="pp-brand-main">Panduan Acara &amp; Penghargaan</span>
+        <span class="pp-brand-sep" aria-hidden="true"></span>
+        <span class="pp-brand-sub">1SOUVENIR</span>
+      </a>
+      <nav class="pp-nav" aria-label="Navigasi utama">
+        <a class="pp-nav-link" href="#top" aria-current="page">Beranda</a>
+        <a class="pp-nav-link pp-nav-link--ext" href="https://1souvenir.com/" target="_blank" rel="noopener noreferrer">Katalog 1souvenir.com</a>
+        <a class="pp-nav-link pp-nav-link--ext" href="https://plakatpiala.com/" target="_blank" rel="noopener noreferrer">PlakatPiala.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top" class="pp-container">
+    <!-- EDITORIAL MASTHEAD (.pp-masthead) -->
+    <section class="pp-masthead" aria-labelledby="page-heading">
+      <div class="pp-eyebrow">
+        <span class="pp-eyebrow-rule" aria-hidden="true"></span>
+        <span class="pp-eyebrow-text">Jurnal &amp; Referensi</span>
+      </div>
+      <h1 id="page-heading" class="pp-title">Panduan Acara &amp; Penghargaan</h1>
+      <p class="pp-lead">Catatan praktis seputar pemilihan plakat, piala, tata acara penyerahan, dan persiapan souvenir untuk kebutuhan institusi maupun perusahaan.</p>
+    </section>
+
+    <!-- ROOT APLIKASI DINAMIS (#ppShopApp) -->
+    <div id="ppShopApp">
+      <!-- TOOLBAR PENCARIAN & FILTER (.pp-toolbar) -->
+      <section class="pp-toolbar" aria-label="Pencarian dan filter artikel">
+        <div class="pp-toolbar-row">
+          <div class="pp-search-wrap">
+            <svg class="pp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+            <input
+              id="q"
+              type="search"
+              class="pp-input"
+              placeholder="Cari judul, topik, atau kategori..."
+              aria-label="Cari artikel"
+              autocomplete="off"
+            />
+            <button id="clearSearch" type="button" class="pp-clear-btn" aria-label="Hapus kata kunci pencarian">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pp-select-wrap">
+            <select id="cat" class="pp-select" aria-label="Filter kategori artikel">
+              <option value="all">Semua kategori</option>
+            </select>
+            <svg class="pp-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
+          <div id="ppCount" class="pp-count" aria-live="polite">1 artikel</div>
+        </div>
+
+        <!-- Tab kategori minimalis (#ppChips, tampil otomatis bila jumlah kategori <= 6) -->
+        <div id="ppChips" class="pp-chips" role="group" aria-label="Filter cepat kategori" hidden></div>
+      </section>
+
+      <!-- AREA ARTIKEL (ADAPTIVE GRID) -->
+      <main class="pp-main">
+        <div id="grid" class="pp-grid" data-layout="single" aria-live="polite"></div>
+
+        <!-- EMPTY STATE (#empty) -->
+        <div id="empty" class="pp-empty" hidden>
+          <svg class="pp-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            <line x1="8.5" y1="11" x2="13.5" y2="11"></line>
+          </svg>
+          <h2 class="pp-empty-title">Tidak ada artikel yang sesuai</h2>
+          <p class="pp-empty-desc">Coba gunakan kata kunci yang lebih umum atau pilih kembali semua kategori untuk melihat seluruh panduan yang tersedia.</p>
+          <button id="resetBtn" type="button" class="pp-btn-reset">Reset pencarian</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- FOOTER MINIMALIS (.pp-footer) -->
+  <footer class="pp-footer">
+    <div class="pp-container pp-footer-inner">
+      <div class="pp-footer-brand">
+        <p class="pp-footer-title">Panduan Acara &amp; Penghargaan</p>
+        <p class="pp-footer-note">
+          Publikasi editorial seputar perencanaan seremoni dan produksi plakat piala. Referensi produk merujuk pada katalog resmi
+          <a href="https://1souvenir.com/" target="_blank" rel="noopener noreferrer">1souvenir.com</a> dan
+          <a href="https://plakatpiala.com/" target="_blank" rel="noopener noreferrer">plakatpiala.com</a>.
+        </p>
+      </div>
+      <div class="pp-footer-right">
+        <div class="pp-footer-links">
+          <a href="#top">Beranda</a>
+          <a href="https://1souvenir.com/" target="_blank" rel="noopener noreferrer">Katalog 1souvenir.com</a>
+          <a href="https://plakatpiala.com/" target="_blank" rel="noopener noreferrer">PlakatPiala.com</a>
+        </div>
+        <p class="pp-copyright">&copy; 2026 Panduan Acara &amp; Penghargaan</p>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    (async () => {
-      const grid = document.getElementById('grid');
-      const empty = document.getElementById('empty');
-      const qEl = document.getElementById('q');
-      const catEl = document.getElementById('cat');
-      let posts = [];
-      try {
-        const res = await fetch('./posts.json', { cache: 'no-cache' });
-        if (res.ok) posts = await res.json();
-      } catch (e) {}
+    (function () {
+      "use strict";
 
-      const cats = [...new Set(posts.map(p => p.category).filter(Boolean))].sort();
-      cats.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c;
-        catEl.appendChild(opt);
-      });
+      /* ======================================================================
+         DATA SIMULASI PRATINJAU
+         - Artikel 1: data aktual terkonfirmasi.
+         - Artikel 2–5: placeholder simulasi (image: "" agar tidak mengarang URL).
+         ====================================================================== */
+      const SIMULATION_POSTS = [
+        {
+          slug: "checklist-souvenir-pembicara-seminar-kampus",
+          title: "Checklist Souvenir Pembicara Seminar Kampus",
+          category: "Plakat Akrilik",
+          excerpt: "Panduan praktis menyusun alur persiapan plakat dan souvenir pembicara seminar agar akurat, rapi secara penamaan, serta siap dibagikan tepat waktu sebelum sesi penutupan.",
+          date: "2026-12-21",
+          dateLabel: "21 Des 2026",
+          readTime: "4 mnt baca",
+          url: "https://plakatpiala.github.io/artikel/checklist-souvenir-pembicara-seminar-kampus.html",
+          image: "https://1souvenir.com/wp-content/uploads/2026/11/PA935_Plakat_Akrilik_Bintang_Best_Sale_of_The_Year_2026.jpg"
+        },
+        {
+          slug: "standar-penamaan-plakat-kayu-seremoni-instansi",
+          title: "Standar Penamaan Plakat Kayu untuk Seremoni Instansi",
+          category: "Plakat Kayu",
+          excerpt: "Rincian tata letak gelar, logo lembaga, dan pemeriksaan akhir plat logam pada plakat kayu sebelum masuk tahap produksi masal.",
+          date: "2026-12-18",
+          dateLabel: "18 Des 2026",
+          readTime: "3 mnt baca",
+          url: "#simulasi-artikel-2",
+          image: ""
+        },
+        {
+          slug: "estimasi-lead-time-piala-penghargaan-tahunan",
+          title: "Estimasi Lead Time Piala Penghargaan Tahunan",
+          category: "Piala Penghargaan",
+          excerpt: "Cara menyusun jadwal produksi, finishing, pengemasan kotak bludru, dan pengiriman antarkota agar piala tiba sebelum gladi bersih.",
+          date: "2026-12-15",
+          dateLabel: "15 Des 2026",
+          readTime: "5 mnt baca",
+          url: "#simulasi-artikel-3",
+          image: ""
+        },
+        {
+          slug: "protokol-penyerahan-plakat-kristal-tamu-vip",
+          title: "Protokol Penyerahan Plakat Kristal untuk Tamu VIP",
+          category: "Plakat Kristal",
+          excerpt: "Panduan singkat pencahayaan panggung, posisi nampan penyerahan, dan etika dokumentasi foto agar permukaan kristal tampil jernih.",
+          date: "2026-12-12",
+          dateLabel: "12 Des 2026",
+          readTime: "4 mnt baca",
+          url: "#simulasi-artikel-4",
+          image: ""
+        },
+        {
+          slug: "memilih-ketebalan-akrilik-untuk-acara-korporasi",
+          title: "Memilih Ketebalan Akrilik yang Proporsional untuk Acara Korporasi",
+          category: "Plakat Akrilik",
+          excerpt: "Perbandingan stabilitas dudukan, kejernihan potongan laser, dan beban angkut antara akrilik 10 mm, 15 mm, dan 20 mm.",
+          date: "2026-12-09",
+          dateLabel: "9 Des 2026",
+          readTime: "3 mnt baca",
+          url: "#simulasi-artikel-5",
+          image: ""
+        }
+      ];
 
-      function render() {
-        const q = qEl.value.trim().toLowerCase();
-        const cat = catEl.value;
-        const filtered = posts.filter(p => {
-          const okCat = cat === 'all' || p.category === cat;
-          const okQ = !q || (p.title + ' ' + p.excerpt + ' ' + p.category).toLowerCase().includes(q);
-          return okCat && okQ;
-        });
-        grid.innerHTML = '';
-        empty.style.display = filtered.length ? 'none' : 'block';
-        filtered.forEach(p => {
-          const a = document.createElement('a');
-          a.className = 'card';
-          a.href = p.url;
-          if (p.image) {
-            const thumb = document.createElement('div');
-            thumb.className = 'thumb';
-            const img = document.createElement('img');
-            img.src = p.image;
-            img.alt = p.title;
-            img.loading = 'lazy';
-            thumb.appendChild(img);
-            a.appendChild(thumb);
+      // Hook DOM utama (dipertahankan sesuai spesifikasi)
+      const qInput = document.getElementById("q");
+      const clearBtn = document.getElementById("clearSearch");
+      const catSelect = document.getElementById("cat");
+      const ppChips = document.getElementById("ppChips");
+      const ppCount = document.getElementById("ppCount");
+      const gridEl = document.getElementById("grid");
+      const emptyEl = document.getElementById("empty");
+      const resetBtn = document.getElementById("resetBtn");
+      const simButtons = document.querySelectorAll("[data-sim-count]");
+
+      let sourcePosts = SIMULATION_POSTS.slice();
+      let posts = sourcePosts.slice(0, 1);
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function createFallbackMarkup(isErrorFallback) {
+        const title = isErrorFallback ? "Pratinjau foto" : "Simulasi Slot Foto 4:3";
+        const note = isErrorFallback
+          ? "Gambar belum dapat dimuat dari server."
+          : "Placeholder netral — tanpa URL gambar buatan.";
+        return (
+          '<div class="pp-media-fallback" role="img" aria-label="' + escapeHtml(title) + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<rect x="3" y="5" width="18" height="14" rx="1"></rect>' +
+              '<circle cx="8.5" cy="10" r="1.5"></circle>' +
+              '<path d="M21 15l-5-5L5 19"></path>' +
+            '</svg>' +
+            '<span class="pp-media-fallback-title">' + escapeHtml(title) + '</span>' +
+            '<span class="pp-media-fallback-note">' + escapeHtml(note) + '</span>' +
+          '</div>'
+        );
+      }
+
+      function getUniqueCategories(list) {
+        const seen = new Set();
+        const cats = [];
+        list.forEach(function (item) {
+          const c = (item.category || "").trim();
+          if (c && !seen.has(c)) {
+            seen.add(c);
+            cats.push(c);
           }
-          const body = document.createElement('div');
-          body.className = 'body';
-          const c = document.createElement('div'); c.className = 'cat'; c.textContent = p.category || '';
-          const t = document.createElement('h2'); t.className = 'title'; t.textContent = p.title || '';
-          const ex = document.createElement('p'); ex.className = 'excerpt'; ex.textContent = p.excerpt || '';
-          const m = document.createElement('div'); m.className = 'meta'; m.textContent = p.dateLabel || p.date || '';
-          body.append(c, t, ex, m);
-          a.appendChild(body);
-          grid.appendChild(a);
+        });
+        return cats;
+      }
+
+      function syncCategoryControls() {
+        const categories = getUniqueCategories(posts);
+        const currentVal = catSelect.value;
+
+        catSelect.innerHTML = '<option value="all">Semua kategori</option>' +
+          categories.map(function (c) {
+            return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+          }).join("");
+
+        if (currentVal !== "all" && categories.includes(currentVal)) {
+          catSelect.value = currentVal;
+        } else {
+          catSelect.value = "all";
+        }
+
+        // Tampilkan strip chip/tab kategori bila jumlah kategori 2..6
+        if (categories.length >= 2 && categories.length <= 6) {
+          const items = [{ value: "all", label: "Semua" }].concat(
+            categories.map(function (c) {
+              return { value: c, label: c };
+            })
+          );
+          ppChips.innerHTML = items.map(function (opt) {
+            const active = catSelect.value === opt.value;
+            return (
+              '<button type="button" class="pp-pill' + (active ? " is-active" : "") + '"' +
+              ' data-cat-value="' + escapeHtml(opt.value) + '"' +
+              ' aria-pressed="' + (active ? "true" : "false") + '">' +
+              escapeHtml(opt.label) +
+              '</button>'
+            );
+          }).join("");
+          ppChips.hidden = false;
+        } else {
+          ppChips.innerHTML = "";
+          ppChips.hidden = true;
+        }
+      }
+
+      function updateChipActiveState() {
+        const selected = catSelect.value;
+        const buttons = ppChips.querySelectorAll(".pp-pill");
+        buttons.forEach(function (btn) {
+          const isActive = btn.getAttribute("data-cat-value") === selected;
+          btn.classList.toggle("is-active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
         });
       }
-      qEl.addEventListener('input', render);
-      catEl.addEventListener('change', render);
-      render();
+
+      function buildCardHtml(post, isFeatured) {
+        const mediaContent = post.image
+          ? '<img src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.title) + '" loading="lazy" decoding="async" />'
+          : createFallbackMarkup(false);
+
+        const readTimeHtml = post.readTime
+          ? '<span aria-hidden="true"> &middot; </span><span>' + escapeHtml(post.readTime) + '</span>'
+          : "";
+
+        return (
+          '<article class="pp-card' + (isFeatured ? " pp-card--featured" : "") + '">' +
+            '<a class="pp-card-link" href="' + escapeHtml(post.url) + '">' +
+              '<div class="pp-media">' + mediaContent + '</div>' +
+              '<div class="pp-card-body">' +
+                '<div class="pp-card-cat">' + escapeHtml(post.category) + '</div>' +
+                '<h2 class="pp-card-title">' + escapeHtml(post.title) + '</h2>' +
+                '<p class="pp-card-excerpt">' + escapeHtml(post.excerpt) + '</p>' +
+                '<div class="pp-card-meta">' +
+                  '<span class="pp-card-date">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                      '<rect x="3" y="4" width="18" height="18" rx="1.5"></rect>' +
+                      '<line x1="16" y1="2" x2="16" y2="6"></line>' +
+                      '<line x1="8" y1="2" x2="8" y2="6"></line>' +
+                      '<line x1="3" y1="10" x2="21" y2="10"></line>' +
+                    '</svg>' +
+                    '<time datetime="' + escapeHtml(post.date) + '">' + escapeHtml(post.dateLabel) + '</time>' +
+                    readTimeHtml +
+                  '</span>' +
+                  '<span class="pp-read-more">' +
+                    'Baca panduan' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                      '<line x1="5" y1="12" x2="19" y2="12"></line>' +
+                      '<polyline points="12 5 19 12 12 19"></polyline>' +
+                    '</svg>' +
+                  '</span>' +
+                '</div>' +
+              '</div>' +
+            '</a>' +
+          '</article>'
+        );
+      }
+
+      function attachImageHandlers() {
+        const imgs = gridEl.querySelectorAll(".pp-media img");
+        imgs.forEach(function (img) {
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.add("is-loaded");
+          } else {
+            img.addEventListener("load", function () {
+              img.classList.add("is-loaded");
+            });
+            img.addEventListener("error", function () {
+              const parent = img.parentElement;
+              if (parent) {
+                parent.innerHTML = createFallbackMarkup(true);
+              }
+            });
+          }
+        });
+      }
+
+      function render() {
+        const keyword = qInput.value.trim().toLowerCase();
+        const selectedCat = catSelect.value;
+
+        clearBtn.classList.toggle("is-visible", keyword.length > 0);
+        updateChipActiveState();
+
+        const filtered = posts.filter(function (post) {
+          const matchCat = selectedCat === "all" || post.category === selectedCat;
+          if (!matchCat) return false;
+          if (!keyword) return true;
+          const haystack = [post.title, post.category, post.excerpt, post.dateLabel].join(" ").toLowerCase();
+          return haystack.includes(keyword);
+        });
+
+        ppCount.textContent = filtered.length + " artikel";
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = "";
+          gridEl.setAttribute("data-layout", "empty");
+          emptyEl.hidden = false;
+          return;
+        }
+
+        emptyEl.hidden = true;
+
+        // Adaptive layout berdasarkan jumlah artikel tampil
+        let layoutMode = "editorial";
+        if (filtered.length === 1) layoutMode = "single";
+        else if (filtered.length === 2) layoutMode = "duo";
+        else if (filtered.length === 3) layoutMode = "trio";
+
+        gridEl.setAttribute("data-layout", layoutMode);
+
+        gridEl.innerHTML = filtered.map(function (post, idx) {
+          const isFeatured = layoutMode === "single" || (layoutMode === "editorial" && idx === 0);
+          return buildCardHtml(post, isFeatured);
+        }).join("");
+
+        attachImageHandlers();
+      }
+
+      async function loadPosts() {
+        try {
+          const response = await fetch("./posts.json", { cache: "no-store" });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            sourcePosts = data;
+            posts = data.slice();
+            syncCategoryControls();
+            render();
+            return;
+          }
+        } catch (_err) {
+          // Fallback bersih ke data simulasi hanya untuk pratinjau lokal
+        }
+        syncCategoryControls();
+        render();
+      }
+
+      // Event Listeners
+      qInput.addEventListener("input", render);
+
+      clearBtn.addEventListener("click", function () {
+        qInput.value = "";
+        qInput.focus();
+        render();
+      });
+
+      catSelect.addEventListener("change", render);
+
+      ppChips.addEventListener("click", function (e) {
+        const btn = e.target.closest(".pp-pill");
+        if (!btn) return;
+        catSelect.value = btn.getAttribute("data-cat-value");
+        render();
+      });
+
+      resetBtn.addEventListener("click", function () {
+        qInput.value = "";
+        catSelect.value = "all";
+        render();
+        qInput.focus();
+      });
+
+      simButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const count = parseInt(btn.getAttribute("data-sim-count"), 10);
+          simButtons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          posts = sourcePosts.slice(0, count);
+          qInput.value = "";
+          catSelect.value = "all";
+          syncCategoryControls();
+          render();
+        });
+      });
+
+      loadPosts();
     })();
   </script>
 </body>
